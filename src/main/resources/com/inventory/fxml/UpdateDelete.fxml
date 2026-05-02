@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.inventory.controller.UpdateDeleteController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ── Top Bar ── -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Button text="← Back" onAction="#goBack" styleClass="btn-back" />
+            <Label text="📦  Inventory Management System" styleClass="app-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="Update / Delete" styleClass="page-badge" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="TOP_CENTER" styleClass="page-content" spacing="24">
+
+            <Label text="Update or Delete a Product" styleClass="page-title" />
+            <Label text="Search for a product by its ID to modify or remove it."
+                   styleClass="page-subtitle" />
+
+            <!-- Search Section -->
+            <VBox styleClass="form-card" spacing="14">
+                <Label text="Step 1 — Find Product" styleClass="section-title" />
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchIdField" promptText="Enter Product ID"
+                               styleClass="text-input" prefWidth="300" />
+                    <Button text="Search" onAction="#handleSearch"
+                            styleClass="btn-primary" prefWidth="120" />
+                </HBox>
+                <Label fx:id="searchFeedback" text="" styleClass="feedback-label" />
+            </VBox>
+
+            <!-- Edit Form (hidden until product loaded) -->
+            <VBox fx:id="editFormBox" styleClass="form-card" spacing="16">
+                <Label text="Step 2 — Edit Details" styleClass="section-title" />
+
+                <!-- Row 1 -->
+                <HBox spacing="20">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Product ID (read-only)" styleClass="field-label" />
+                        <TextField fx:id="editIdField" styleClass="text-input text-input-readonly"
+                                   editable="false" />
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Product Name *" styleClass="field-label" />
+                        <TextField fx:id="editNameField" styleClass="text-input" />
+                    </VBox>
+                </HBox>
+
+                <!-- Row 2 -->
+                <HBox spacing="20">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Category *" styleClass="field-label" />
+                        <ComboBox fx:id="editCategoryCombo" styleClass="combo-input"
+                                  maxWidth="Infinity" />
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Quantity *" styleClass="field-label" />
+                        <TextField fx:id="editQuantityField" styleClass="text-input" />
+                    </VBox>
+                </HBox>
+
+                <!-- Row 3 -->
+                <HBox spacing="20">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Price (₹) *" styleClass="field-label" />
+                        <TextField fx:id="editPriceField" styleClass="text-input" />
+                    </VBox>
+                    <VBox HBox.hgrow="ALWAYS" /> <!-- spacer -->
+                </HBox>
+
+                <Label fx:id="formFeedback" text="" styleClass="feedback-label" wrapText="true" />
+
+                <HBox spacing="16">
+                    <Button text="Save Changes" onAction="#handleUpdate"
+                            styleClass="btn-primary" prefWidth="160" />
+                    <Button text="Delete Product" onAction="#handleDelete"
+                            styleClass="btn-danger" prefWidth="160" />
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </center>
+</BorderPane>

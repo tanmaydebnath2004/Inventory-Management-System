@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.inventory.controller.AddProductController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ── Top Bar ── -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Button text="← Back" onAction="#goBack" styleClass="btn-back" />
+            <Label text="📦  Inventory Management System" styleClass="app-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="Add Product" styleClass="page-badge" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="TOP_CENTER" styleClass="page-content">
+
+            <Label text="Add New Product" styleClass="page-title" />
+            <Label text="Fill in the details below to add a product to inventory."
+                   styleClass="page-subtitle" />
+
+            <!-- Form Card -->
+            <VBox styleClass="form-card" spacing="20">
+
+                <!-- Row 1: ID & Name -->
+                <HBox spacing="20">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Product ID *" styleClass="field-label" />
+                        <TextField fx:id="idField" promptText="e.g. PRD-001"
+                                   styleClass="text-input" />
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Product Name *" styleClass="field-label" />
+                        <TextField fx:id="nameField" promptText="e.g. Wireless Mouse"
+                                   styleClass="text-input" />
+                    </VBox>
+                </HBox>
+
+                <!-- Row 2: Category & Quantity -->
+                <HBox spacing="20">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Category *" styleClass="field-label" />
+                        <ComboBox fx:id="categoryCombo" styleClass="combo-input"
+                                  maxWidth="Infinity" />
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Quantity *" styleClass="field-label" />
+                        <TextField fx:id="quantityField" promptText="e.g. 50"
+                                   styleClass="text-input" />
+                    </VBox>
+                </HBox>
+
+                <!-- Row 3: Price -->
+                <HBox spacing="20">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Price (₹) *" styleClass="field-label" />
+                        <TextField fx:id="priceField" promptText="e.g. 999.99"
+                                   styleClass="text-input" />
+                    </VBox>
+                    <VBox HBox.hgrow="ALWAYS" /> <!-- spacer -->
+                </HBox>
+
+                <!-- Feedback -->
+                <Label fx:id="feedbackLabel" text="" wrapText="true"
+                       styleClass="feedback-label" />
+
+                <!-- Buttons -->
+                <HBox spacing="16" alignment="CENTER_LEFT">
+                    <Button text="Add Product" onAction="#handleAdd"
+                            styleClass="btn-primary" prefWidth="160" />
+                    <Button text="Clear Form" onAction="#handleClear"
+                            styleClass="btn-secondary" prefWidth="120" />
+                </HBox>
+
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

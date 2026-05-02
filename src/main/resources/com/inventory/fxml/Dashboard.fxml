@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.inventory.controller.DashboardController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ── Top Bar ── -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="📦  Inventory Management System" styleClass="app-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="Dashboard" styleClass="page-badge" />
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout" />
+        </HBox>
+    </top>
+
+    <!-- ── Main Content ── -->
+    <center>
+        <VBox spacing="32" styleClass="page-content">
+
+            <!-- Welcome -->
+            <Label text="Welcome back, Admin 👋" styleClass="welcome-label" />
+
+            <!-- Stat Cards Row -->
+            <HBox spacing="20" alignment="CENTER">
+
+                <VBox styleClass="stat-card" alignment="CENTER" spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="📦" styleClass="card-icon" />
+                    <Label fx:id="totalProductsLabel" text="0" styleClass="card-value" />
+                    <Label text="Total Products" styleClass="card-label" />
+                </VBox>
+
+                <VBox styleClass="stat-card" alignment="CENTER" spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="🔢" styleClass="card-icon" />
+                    <Label fx:id="totalUnitsLabel" text="0" styleClass="card-value" />
+                    <Label text="Total Units" styleClass="card-label" />
+                </VBox>
+
+                <VBox styleClass="stat-card stat-card-green" alignment="CENTER" spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="💰" styleClass="card-icon" />
+                    <Label fx:id="inventoryValueLabel" text="₹ 0.00" styleClass="card-value" />
+                    <Label text="Inventory Value" styleClass="card-label" />
+                </VBox>
+
+                <VBox styleClass="stat-card stat-card-red" alignment="CENTER" spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="⚠" styleClass="card-icon" />
+                    <Label fx:id="lowStockLabel" text="0" styleClass="card-value" />
+                    <Label text="Low Stock Items" styleClass="card-label" />
+                </VBox>
+
+            </HBox>
+
+            <!-- Nav Cards Grid -->
+            <Label text="Quick Navigation" styleClass="section-title" />
+
+            <HBox spacing="20" alignment="CENTER">
+
+                <VBox styleClass="nav-card" alignment="CENTER" spacing="10" onMouseClicked="#goAddProduct"
+                      HBox.hgrow="ALWAYS">
+                    <Label text="➕" styleClass="nav-icon" />
+                    <Label text="Add Product" styleClass="nav-title" />
+                    <Label text="Add new inventory items" styleClass="nav-desc" />
+                </VBox>
+
+                <VBox styleClass="nav-card" alignment="CENTER" spacing="10" onMouseClicked="#goViewProducts"
+                      HBox.hgrow="ALWAYS">
+                    <Label text="📋" styleClass="nav-icon" />
+                    <Label text="View Products" styleClass="nav-title" />
+                    <Label text="Browse &amp; search inventory" styleClass="nav-desc" />
+                </VBox>
+
+                <VBox styleClass="nav-card" alignment="CENTER" spacing="10" onMouseClicked="#goUpdateDelete"
+                      HBox.hgrow="ALWAYS">
+                    <Label text="✏️" styleClass="nav-icon" />
+                    <Label text="Update / Delete" styleClass="nav-title" />
+                    <Label text="Modify or remove products" styleClass="nav-desc" />
+                </VBox>
+
+                <VBox styleClass="nav-card nav-card-alert" alignment="CENTER" spacing="10"
+                      onMouseClicked="#goLowStock" HBox.hgrow="ALWAYS">
+                    <Label text="🔴" styleClass="nav-icon" />
+                    <Label text="Low Stock" styleClass="nav-title" />
+                    <Label text="Items needing restocking" styleClass="nav-desc" />
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+    </center>
+</BorderPane>

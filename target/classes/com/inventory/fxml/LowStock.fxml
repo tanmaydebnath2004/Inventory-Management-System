@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.inventory.controller.LowStockController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ── Top Bar ── -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Button text="← Back" onAction="#goBack" styleClass="btn-back" />
+            <Label text="📦  Inventory Management System" styleClass="app-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="Low Stock" styleClass="page-badge page-badge-red" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox styleClass="page-content" spacing="16">
+
+            <Label text="⚠  Low Stock Alerts" styleClass="page-title" />
+            <Label fx:id="summaryLabel" text="" styleClass="alert-summary" wrapText="true" />
+
+            <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="colId"       text="Product ID"  prefWidth="150" />
+                    <TableColumn fx:id="colName"     text="Name"        prefWidth="260" />
+                    <TableColumn fx:id="colCategory" text="Category"    prefWidth="160" />
+                    <TableColumn fx:id="colQuantity" text="Quantity"    prefWidth="110" />
+                    <TableColumn fx:id="colPrice"    text="Price (₹)"   prefWidth="140" />
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER_RIGHT">
+                <Button text="⟳ Refresh" onAction="#handleRefresh" styleClass="btn-secondary" />
+            </HBox>
+
+            <HBox spacing="24" alignment="CENTER_LEFT">
+                <Label text="🔴 Qty &lt; 5 = Critical" styleClass="legend-label-red" />
+                <Label text="🟡 Qty 5–9 = Low"         styleClass="legend-label-yellow" />
+            </HBox>
+
+        </VBox>
+    </center>
+</BorderPane>

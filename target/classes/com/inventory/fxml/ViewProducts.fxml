@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.inventory.controller.ViewProductsController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ── Top Bar ── -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Button text="← Back" onAction="#goBack" styleClass="btn-back" />
+            <Label text="📦  Inventory Management System" styleClass="app-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="View Products" styleClass="page-badge" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox styleClass="page-content" spacing="16">
+
+            <Label text="Product Inventory" styleClass="page-title" />
+
+            <!-- Toolbar -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField"
+                           promptText="🔍  Search by ID or Name..."
+                           styleClass="search-input"
+                           prefWidth="320" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="Sort by Price ↑"    onAction="#sortByPrice"    styleClass="btn-secondary" />
+                <Button text="Sort by Qty ↑"      onAction="#sortByQuantity" styleClass="btn-secondary" />
+                <Button text="⟳ Refresh"           onAction="#handleRefresh"  styleClass="btn-secondary" />
+            </HBox>
+
+            <!-- Table -->
+            <TableView fx:id="productTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="colId"       text="Product ID"  prefWidth="130" />
+                    <TableColumn fx:id="colName"     text="Name"        prefWidth="220" />
+                    <TableColumn fx:id="colCategory" text="Category"    prefWidth="140" />
+                    <TableColumn fx:id="colQuantity" text="Quantity"    prefWidth="100" />
+                    <TableColumn fx:id="colPrice"    text="Price (₹)"   prefWidth="130" />
+                    <TableColumn fx:id="colTotal"    text="Total Value" prefWidth="140" />
+                </columns>
+            </TableView>
+
+            <!-- Footer -->
+            <HBox alignment="CENTER_RIGHT">
+                <Label fx:id="countLabel" text="" styleClass="hint-label" />
+            </HBox>
+
+            <!-- Legend -->
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="● Low stock (qty &lt; 10) rows are highlighted in amber"
+                       styleClass="legend-label" />
+            </HBox>
+
+        </VBox>
+    </center>
+</BorderPane>

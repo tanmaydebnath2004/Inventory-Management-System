@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.inventory.controller.LoginController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <center>
+        <VBox alignment="CENTER" spacing="0" styleClass="login-card">
+
+            <!-- Logo / Header -->
+            <VBox alignment="CENTER" spacing="8" styleClass="login-header">
+                <Label text="📦" styleClass="login-icon" />
+                <Label text="Inventory Management System" styleClass="login-title" />
+                <Label text="Sign in to your account" styleClass="login-subtitle" />
+            </VBox>
+
+            <!-- Form -->
+            <VBox spacing="18" styleClass="login-form">
+                <VBox spacing="6">
+                    <Label text="Username" styleClass="field-label" />
+                    <TextField fx:id="usernameField"
+                               promptText="Enter username"
+                               styleClass="text-input" />
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Password" styleClass="field-label" />
+                    <PasswordField fx:id="passwordField"
+                                  promptText="Enter password"
+                                  styleClass="text-input" />
+                </VBox>
+
+                <HBox spacing="12" alignment="CENTER">
+                    <Button text="Login" onAction="#handleLogin"
+                            styleClass="btn-primary" prefWidth="160" />
+                    <Button text="Clear" onAction="#handleClear"
+                            styleClass="btn-secondary" prefWidth="100" />
+                </HBox>
+            </VBox>
+
+            <!-- Storage backend indicator (set by controller) -->
+            <Label fx:id="storageIndicator" text="Checking database..."
+                   styleClass="hint-label" alignment="CENTER"
+                   maxWidth="Infinity" style="-fx-padding: 0 0 16 0;" />
+
+            
+        </VBox>
+    </center>
+</BorderPane>
