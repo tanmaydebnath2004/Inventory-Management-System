@@ -151,17 +151,3 @@ Controllers call `ProductRepository.getInstance()` only — they never know whic
 
 ---
 
-## 📚 Viva Talking Points
-
-| Topic | What to Say |
-|---|---|
-| **JDBC** | We use `PreparedStatement` everywhere to prevent SQL injection |
-| **HikariCP** | Connection pool reuses connections instead of creating a new one per query |
-| **DAO Pattern** | `ProductDAO` and `UserDAO` isolate all SQL from business logic |
-| **Repository Pattern** | `ProductRepository` is the single facade; controllers don't know which backend runs |
-| **Graceful Degradation** | If MySQL is down, the app automatically uses serialized file storage |
-| **MVC** | FXML = View, *Controller.java = Controller, Model + DAO = Model layer |
-| **JavaBeans** | `Product` and `User` have private fields, no-arg constructor, getters/setters |
-| **Singleton** | `ProductRepository.getInstance()` ensures one data source app-wide |
-| **Views** | `v_products` and `v_low_stock` keep SQL in the controller clean |
-| **Audit log** | `audit_log` table provides traceability for all data changes |
